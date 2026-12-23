@@ -19,41 +19,21 @@
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
-
-    /* Header */
     header {
-      background: var(--primary);
-      color: #fff;
-      padding: 12px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      background: var(--primary); color: #fff; padding: 12px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
     .logo-box { display: flex; align-items: center; gap: 12px; }
     .logo-badge {
-      background: #fff;
-      color: var(--primary);
-      font-weight: 900;
-      font-size: 22px;
-      letter-spacing: 2px;
-      padding: 6px 14px;
-      border-radius: 6px;
-      border-left: 5px solid var(--accent);
+      background: #fff; color: var(--primary); font-weight: 900; font-size: 22px;
+      letter-spacing: 2px; padding: 6px 14px; border-radius: 6px; border-left: 5px solid var(--accent);
     }
     .logo-sub { font-size: 14px; opacity: 0.9; }
-
     .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     button {
-      cursor: pointer;
-      border: none;
-      border-radius: 6px;
-      padding: 8px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      transition: 0.2s;
+      cursor: pointer; border: none; border-radius: 6px; padding: 8px 14px;
+      font-size: 14px; font-weight: 600; transition: 0.2s;
     }
     .btn-nav { background: rgba(255,255,255,0.15); color: #fff; }
     .btn-nav.active, .btn-nav:hover { background: #fff; color: var(--primary); }
@@ -63,27 +43,21 @@
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-
-    /* Container */
     main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
     .section { display: none; }
     .section.active { display: block; }
-
-    /* Search & Cards */
     .toolbar {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      background: var(--card); padding: 16px; border-radius: 10px;
-      border: 1px solid var(--border); margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; gap: 10px; background: var(--card);
+      padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 20px;
     }
     .toolbar input {
-      flex: 1; min-width: 240px; padding: 10px 14px;
-      border: 1px solid var(--border); border-radius: 6px; font-size: 15px;
+      flex: 1; min-width: 240px; padding: 10px 14px; border: 1px solid var(--border);
+      border-radius: 6px; font-size: 15px;
     }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
     }
     .tag {
       display: inline-block; background: #e0f2fe; color: var(--primary);
@@ -92,8 +66,6 @@
     .card h3 { margin: 4px 0 8px; font-size: 17px; }
     .card p { color: var(--muted); font-size: 14px; line-height: 1.5; white-space: pre-line; }
     .card-footer { margin-top: 14px; display: flex; gap: 8px; justify-content: flex-end; }
-
-    /* Modal */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55);
       align-items: center; justify-content: center; padding: 16px; z-index: 100;
@@ -105,22 +77,20 @@
     }
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
-    .form-group input, .form-group textarea, .form-group select {
+    .form-group input, .form-group textarea {
       width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px;
     }
-
-    /* Quiz */
     .quiz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .quiz-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
-    .q-item { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .q-item { padding: 16px 0; border-bottom: 1px solid var(--border); }
     .q-item:last-child { border-bottom: none; }
-    .q-title { font-weight: 700; margin-bottom: 10px; }
+    .q-title { font-weight: 700; margin-bottom: 10px; line-height: 1.5; }
     .opt-label {
-      display: block; padding: 8px 12px; border: 1px solid var(--border);
-      border-radius: 6px; margin-bottom: 6px; cursor: pointer;
+      display: block; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 6px; margin-bottom: 6px; cursor: pointer; line-height: 1.4;
     }
     .opt-label:hover { background: #f8fafc; }
-    .opt-correct { background: #dcfce7 !important; border-color: var(--success) !important; }
+    .opt-correct { background: #dcfce7 !important; border-color: var(--success) !important; font-weight: 600; }
     .opt-wrong { background: #fee2e2 !important; border-color: var(--danger) !important; }
     .score-banner {
       padding: 16px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe;
@@ -149,17 +119,15 @@
 </header>
 
 <main>
-  <!-- ADMIN BAR (Chỉ hiện khi đăng nhập Khang / 1234) -->
   <div class="admin-bar" id="admin-bar" style="display:none;">
-    <span id="ui-admin-welcome">Xin chào, <strong>Khang</strong> (Chế độ chỉnh sửa Manual)</span>
+    <span>Xin chào, <strong>Khang</strong> (Chế độ chỉnh sửa Manual)</span>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button class="btn-success" onclick="openEditorModal()" id="ui-btn-add">+ Thêm Manual mới</button>
-      <button class="btn-outline" onclick="exportData()" id="ui-btn-export">Xuất dữ liệu (JSON)</button>
-      <button class="btn-danger" onclick="logoutAdmin()" id="ui-btn-logout">Đăng xuất</button>
+      <button class="btn-success" onclick="openEditorModal()">+ Thêm Manual mới</button>
+      <button class="btn-outline" onclick="exportData()">Xuất dữ liệu (JSON)</button>
+      <button class="btn-danger" onclick="logoutAdmin()">Đăng xuất</button>
     </div>
   </div>
 
-  <!-- SECTION 1: MANUALS -->
   <section id="sec-manuals" class="section active">
     <div class="toolbar">
       <input type="text" id="search-input" oninput="renderManuals()" placeholder="Tìm kiếm tiêu đề, mã tài liệu, nội dung..." />
@@ -167,14 +135,12 @@
     <div class="grid" id="manual-list"></div>
   </section>
 
-  <!-- SECTION 2: TESTS -->
   <section id="sec-tests" class="section">
     <div class="quiz-tabs" id="quiz-tabs"></div>
     <div class="quiz-box" id="quiz-container"></div>
   </section>
 </main>
 
-<!-- MODAL: XEM CHI TIẾT MANUAL -->
 <div class="modal-backdrop" id="view-modal">
   <div class="modal">
     <span class="tag" id="view-code"></span>
@@ -186,33 +152,31 @@
   </div>
 </div>
 
-<!-- MODAL: ĐĂNG NHẬP -->
 <div class="modal-backdrop" id="login-modal">
   <div class="modal" style="max-width:400px;">
-    <h3 id="ui-login-title">Đăng nhập Quản trị (Admin)</h3>
+    <h3>Đăng nhập Quản trị (Admin)</h3>
     <div class="form-group">
-      <label id="ui-lbl-user">Tài khoản</label>
+      <label>Tài khoản</label>
       <input type="text" id="login-user" placeholder="Khang" />
     </div>
     <div class="form-group">
-      <label id="ui-lbl-pass">Mật khẩu</label>
+      <label>Mật khẩu</label>
       <input type="password" id="login-pass" placeholder="••••" />
     </div>
     <p id="login-error" style="color:var(--danger); font-size:13px; display:none;"></p>
     <div style="display:flex; justify-content:flex-end; gap:8px;">
-      <button class="btn-outline" onclick="closeModal('login-modal')" id="ui-btn-cancel1">Hủy</button>
-      <button class="btn-primary" onclick="handleLogin()" id="ui-btn-submit-login">Đăng nhập</button>
+      <button class="btn-outline" onclick="closeModal('login-modal')">Hủy</button>
+      <button class="btn-primary" onclick="handleLogin()">Đăng nhập</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL: THÊM / SỬA MANUAL -->
 <div class="modal-backdrop" id="editor-modal">
   <div class="modal">
-    <h3 id="editor-modal-title">Thêm / Sửa Tài liệu</h3>
+    <h3>Thêm / Sửa Tài liệu</h3>
     <input type="hidden" id="edit-id" />
     <div class="form-group">
-      <label id="ui-lbl-code">Mã tài liệu / Phân loại</label>
+      <label>Mã tài liệu / Phân loại</label>
       <input type="text" id="edit-code" placeholder="VD: SOP-01 / LOTO" />
     </div>
     <div class="form-group">
@@ -232,81 +196,36 @@
       <textarea id="edit-content-ko" rows="5"></textarea>
     </div>
     <div style="display:flex; justify-content:flex-end; gap:8px;">
-      <button class="btn-outline" onclick="closeModal('editor-modal')" id="ui-btn-cancel2">Hủy</button>
-      <button class="btn-success" onclick="saveManual()" id="ui-btn-save">Lưu tài liệu</button>
+      <button class="btn-outline" onclick="closeModal('editor-modal')">Hủy</button>
+      <button class="btn-success" onclick="saveManual()">Lưu tài liệu</button>
     </div>
   </div>
 </div>
 
+<script src="quiz_data.js"></script>
 <script>
-  // ================= DỮ LIỆU MẪU (SẼ THAY BẰNG TÀI LIỆU THẬT Ở BƯỚC 2) =================
   const DEFAULT_MANUALS = [
     {
       id: 1,
       code: "SAFETY-LOTO",
       title_vi: "Quy trình khóa an toàn LOTO (Lockout / Tagout)",
       title_ko: "LOTO 안전 잠금 절차 (Lockout / Tagout)",
-Hãy thận trọng khi sử dụng mã.
-content_vi: "1. Thông báo cho người vận hành trước khi tắt máy.\n2. Ngắt nguồn điện chính và xả năng lượng dư.\n3. Gắn ổ khóa cá nhân và thẻ cảnh báo LOTO.\n4. Kiểm tra thử nút khởi động để đảm bảo thiết bị đã ngắt hoàn toàn.",
-content_ko: "1. 설비 정지 전 작업자에게 통보합니다.\n2. 주 전원을 차단하고 잔류 에너지를 방출합니다.\n3. 개인 잠금장치와 LOTO 경고 태그를 부착합니다.\n4. 기동 버튼을 테스트하여 완전히 차단되었는지 확인합니다."
-},
-{
-id: 2,
-code: "OP-01",
-title_vi: "Hướng dẫn vận hành thiết bị cơ bản",
-title_ko: "설비 기본 운전 매뉴얼",
-content_vi: "Kiểm tra áp suất khí nén (0.5 ~ 0.7 MPa), nguồn điện và cảm biến an toàn cửa trước khi chuyển sang chế độ AUTO.",
-content_ko: "AUTO 모드 전환 전 공압(0.5 ~ 0.7 MPa), 전원 및 도어 안전 센서를 확인하십시오."
-}
-];
-const QUIZ_DATA = [
-{
-id: "LOTO",
-name_vi: "Đề kiểm tra LOTO",
-name_ko: "LOTO 평가 시험",
-questions: [
-{
-q_vi: "Câu 1: Mục đích chính của quy trình LOTO là gì?",
-q_ko: "문제 1: LOTO 절차의 주요 목적은 무엇입니까?",
-options_vi: ["Tăng tốc độ chạy máy", "Ngăn chặn nguồn năng lượng khởi động bất ngờ khi bảo trì", "Tiết kiệm điện năng"],
-options_ko: ["설비 가동 속도 향상", "보수 작업 중 예기치 않은 에너지 가동 방지", "전력 절감"],
-answer: 1
-},
-{
-q_vi: "Câu 2: Sau khi gắn khóa LOTO, bước bắt buộc tiếp theo là gì?",
-q_ko: "문제 2: LOTO 잠금장치 부착 후 필수 다음 단계는 무엇입니까?",
-options_vi: ["Thử nhấn nút khởi động để xác nhận đã ngắt điện", "Rời khỏi khu vực ngay", "Tháo thẻ cảnh báo"],
-options_ko: ["전원 차단을 확인하기 위해 기동 버튼 테스트", "즉시 작업 구역 이탈", "경고 태그 제거"],
-answer: 0
-}
-]
-},
-{
-id: "1번",
-name_vi: "Đề số 1 (1번)",
-name_ko: "1번 시험",
-questions: [
-{
-q_vi: "Câu 1: Khi phát hiện bất thường trên thiết bị, thao tác đầu tiên cần làm là gì?",
-q_ko: "문제 1: 설비 이상 발견 시 가장 먼저 해야 할 조치는 무엇입니까?",
-options_vi: ["Nhấn nút dừng khẩn cấp (EMG) và báo quản lý", "Tự ý tháo vỏ máy kiểm tra khi đang chạy", "Bỏ qua và tiếp tục sản xuất"],
-options_ko: ["비상정지(EMG) 버튼을 누르고 관리자에게 보고", "가동 중 임의로 커버 분해 점검", "무시하고 계속 생산"],
-answer: 0
-}
-]
-}
-];
-// ================= TRẠNG THÁI ỨNG DỤNG =================
-let lang = 'vi';
-let isAdmin = sessionStorage.getItem('fat_admin') === 'true';
-let manuals = JSON.parse(localStorage.getItem('fat_manuals')) || DEFAULT_MANUALS;
-let currentQuizId = QUIZ_DATA[0].id;
-const I18N = {
-vi: {
-subtitle: "Hệ thống Tài liệu & Kiểm tra",
-tabManuals: "Tài liệu (Manual)",
-tabTests: "Kiểm tra (LOTO / 1번~)",
-loginBtn: "Đăng nhập Admin",
+      content_vi: "1. Tuân thủ nguyên tắc 1.1.1 (1 người - 1 ổ khóa - 1 chìa khóa).\n2. Nhà thầu sử dụng ổ khóa màu đỏ.\n3. Kiểm tra thử nút khởi động để xác nhận đã ngắt hoàn toàn năng lượng trước khi thao tác.",
+      content_ko: "1. 1인 1자물쇠 1열쇠(1.1.1) 철칙을 준수합니다.\n2. 협력사 작업자는 빨간색 자물쇠를 사용합니다.\n3. 작업 전 기동 버튼을 테스트하여 에너지 차단을 확인합니다."
+    }
+  ];
+
+  let lang = 'vi';
+  let isAdmin = sessionStorage.getItem('fat_admin') === 'true';
+  let manuals = JSON.parse(localStorage.getItem('fat_manuals')) || DEFAULT_MANUALS;
+  let currentQuizId = (typeof QUIZ_DATA !== 'undefined' && QUIZ_DATA.length > 0) ? QUIZ_DATA[0].id : '';
+
+  const I18N = {
+    vi: {
+      subtitle: "Hệ thống Tài liệu & Kiểm tra",
+      tabManuals: "Tài liệu (Manual)",
+      tabTests: "Kiểm tra (LOTO / 1번~)",
+      loginBtn: "Đăng nhập Admin",
 loggedInBtn: "Admin: Khang",
 searchPlaceholder: "Tìm kiếm tiêu đề, mã tài liệu, nội dung...",
 readMore: "Xem chi tiết",
@@ -337,7 +256,6 @@ confirmDel: "이 매뉴얼을 삭제하시겠습니까?",
 loginErr: "아이디 또는 비밀번호가 일치하지 않습니다!"
 }
 };
-// ================= ĐIỀU HƯỚNG & NGÔN NGỮ =================
 function toggleLang() {
 lang = lang === 'vi' ? 'ko' : 'vi';
 applyLanguage();
@@ -361,7 +279,6 @@ document.querySelectorAll('.btn-nav').forEach(b => b.classList.remove('active'))
 document.getElementById('sec-' + tab).classList.add('active');
 document.getElementById('tab-' + tab).classList.add('active');
 }
-// ================= TÀI LIỆU & TÌM KIẾM =================
 function renderManuals() {
 const keyword = document.getElementById('search-input').value.toLowerCase().trim();
 const list = document.getElementById('manual-list');
@@ -376,17 +293,18 @@ m.content_ko.toLowerCase().includes(keyword)
 list.innerHTML = filtered.map(m => {
 const title = lang === 'vi' ? m.title_vi : (m.title_ko || m.title_vi);
 const content = lang === 'vi' ? m.content_vi : (m.content_ko || m.content_vi);
-return `
-
-
-${m.code}
-${title}
-${content.length > 130 ? content.substring(0, 130) + '...' : content}
-${t.readMore}
-${isAdmin ? <button class="btn-outline" onclick="openEditorModal(${m.id})">${t.edit}</button> <button class="btn-danger" onclick="deleteManual(${m.id})">${t.del}</button> : ''}
-
-
-`;
+const adminBtns = isAdmin
+? '' + t.edit + ' ' +
+'' + t.del + ''
+: '';
+return '' +
+'' + m.code + '' +
+'' + title + '' +
+'' + (content.length > 130 ? content.substring(0, 130) + '...' : content) + '' +
+'' +
+'' + t.readMore + '' +
+adminBtns +
+'';
 }).join('');
 }
 function viewManual(id) {
@@ -397,7 +315,6 @@ document.getElementById('view-title').innerText = lang === 'vi' ? m.title_vi : (
 document.getElementById('view-content').innerText = lang === 'vi' ? m.content_vi : (m.content_ko || m.content_vi);
 document.getElementById('view-modal').classList.add('open');
 }
-// ================= ADMIN: ĐĂNG NHẬP & THÊM/SỬA =================
 function openLoginModal() {
 if (isAdmin) return;
 document.getElementById('login-error').style.display = 'none';
@@ -422,7 +339,7 @@ isAdmin = false;
 sessionStorage.removeItem('fat_admin');
 applyLanguage();
 }
-function openEditorModal(id = null) {
+function openEditorModal(id) {
 document.getElementById('edit-id').value = id || '';
 if (id) {
 const m = manuals.find(x => x.id === id);
@@ -476,10 +393,13 @@ a.click();
 function closeModal(id) {
 document.getElementById(id).classList.remove('open');
 }
-// ================= KIỂM TRA & CHẤM ĐIỂM =================
 function renderQuizTabs() {
+if (typeof QUIZ_DATA === 'undefined') return;
 const container = document.getElementById('quiz-tabs');
-container.innerHTML = QUIZ_DATA.map(q => <button class="${q.id === currentQuizId ? 'btn-primary' : 'btn-outline'}" onclick="selectQuiz('${q.id}')"> ${lang === 'vi' ? q.name_vi : q.name_ko} </button>).join('');
+container.innerHTML = QUIZ_DATA.map(q =>
+'' +
+(lang === 'vi' ? q.name_vi : q.name_ko) + ''
+).join('');
 }
 function selectQuiz(id) {
 currentQuizId = id;
@@ -487,31 +407,41 @@ renderQuizTabs();
 renderQuiz();
 }
 function renderQuiz() {
-const quiz = QUIZ_DATA.find(q => q.id === currentQuizId);
-const t = I18N[lang];
 const box = document.getElementById('quiz-container');
-box.innerHTML = <div id="score-result"></div> <h2 style="margin-top:0;">${lang === 'vi' ? quiz.name_vi : quiz.name_ko}</h2> ${quiz.questions.map((item, qIdx) => { const qText = lang === 'vi' ? item.q_vi : item.q_ko; const opts = lang === 'vi' ? item.options_vi : item.options_ko; return
-
-${qText}
-${opts.map((opt, oIdx) => `
-${opt}
-).join('')} </div> ;
-}).join('')}
-
-${t.submitQuiz}
-${t.resetQuiz}
-
-`;
+if (typeof QUIZ_DATA === 'undefined') {
+box.innerHTML = 'Chưa tải được file quiz_data.js';
+return;
+}
+const quiz = QUIZ_DATA.find(q => q.id === currentQuizId);
+if (!quiz) return;
+const t = I18N[lang];
+const qHtml = quiz.questions.map((item, qIdx) => {
+const qText = lang === 'vi' ? item.q_vi : item.q_ko;
+const opts = lang === 'vi' ? item.options_vi : item.options_ko;
+const optsHtml = opts.map((opt, oIdx) =>
+'' +
+' ' + opt +
+''
+).join('');
+return '' + qText + '' + optsHtml + '';
+}).join('');
+box.innerHTML = '' +
+'' + (lang === 'vi' ? quiz.name_vi : quiz.name_ko) + '' +
+qHtml +
+'' +
+'' + t.submitQuiz + '' +
+'' + t.resetQuiz + '' +
+'';
 }
 function gradeQuiz() {
 const quiz = QUIZ_DATA.find(q => q.id === currentQuizId);
 const t = I18N[lang];
 let correctCount = 0;
 quiz.questions.forEach((item, qIdx) => {
-const selected = document.querySelector(input[name="q_${qIdx}"]:checked);
+const selected = document.querySelector('input[name="q_' + qIdx + '"]:checked');
 const chosen = selected ? Number(selected.value) : -1;
 item.options_vi.forEach((_, oIdx) => {
-const lbl = document.getElementById(opt-${qIdx}-${oIdx});
+const lbl = document.getElementById('opt-' + qIdx + '-' + oIdx);
 lbl.classList.remove('opt-correct', 'opt-wrong');
 if (oIdx === item.answer) lbl.classList.add('opt-correct');
 else if (oIdx === chosen && chosen !== item.answer) lbl.classList.add('opt-wrong');
@@ -520,7 +450,9 @@ if (chosen === item.answer) correctCount++;
 });
 const total = quiz.questions.length;
 const score = Math.round((correctCount / total) * 100);
-document.getElementById('score-result').innerHTML = <div class="score-banner"> ${t.scoreText} ${correctCount}/${total} (${score}/100) </div>;
+document.getElementById('score-result').innerHTML =
+'' + t.scoreText + ' ' + correctCount + '/' + total + ' (' + score + '/100)';
+window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-// Khởi chạy ban đầu
 applyLanguage();
+
