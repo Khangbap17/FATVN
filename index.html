@@ -256,18 +256,24 @@ confirmDel: "이 매뉴얼을 삭제하시겠습니까?",
 loginErr: "아이디 또는 비밀번호가 일치하지 않습니다!"
 }
 };
+function el(tag, className, text) {
+const node = document.createElement(tag);
+if (className) node.className = className;
+if (text !== undefined) node.textContent = text;
+return node;
+}
 function toggleLang() {
 lang = lang === 'vi' ? 'ko' : 'vi';
 applyLanguage();
 }
 function applyLanguage() {
 const t = I18N[lang];
-document.getElementById('ui-subtitle').innerText = t.subtitle;
-document.getElementById('tab-manuals').innerText = t.tabManuals;
-document.getElementById('tab-tests').innerText = t.tabTests;
-document.getElementById('btn-login-status').innerText = isAdmin ? t.loggedInBtn : t.loginBtn;
+document.getElementById('ui-subtitle').textContent = t.subtitle;
+document.getElementById('tab-manuals').textContent = t.tabManuals;
+document.getElementById('tab-tests').textContent = t.tabTests;
+document.getElementById('btn-login-status').textContent = isAdmin ? t.loggedInBtn : t.loginBtn;
 document.getElementById('search-input').placeholder = t.searchPlaceholder;
-document.getElementById('ui-btn-close').innerText = t.close;
+document.getElementById('ui-btn-close').textContent = t.close;
 document.getElementById('admin-bar').style.display = isAdmin ? 'flex' : 'none';
 renderManuals();
 renderQuizTabs();
@@ -283,6 +289,7 @@ function renderManuals() {
 const keyword = document.getElementById('search-input').value.toLowerCase().trim();
 const list = document.getElementById('manual-list');
 const t = I18N[lang];
+list.innerHTML = '';
 const filtered = manuals.filter(m =>
 m.code.toLowerCase().includes(keyword) ||
 m.title_vi.toLowerCase().includes(keyword) ||
@@ -290,29 +297,37 @@ m.title_ko.toLowerCase().includes(keyword) ||
 m.content_vi.toLowerCase().includes(keyword) ||
 m.content_ko.toLowerCase().includes(keyword)
 );
-list.innerHTML = filtered.map(m => {
+filtered.forEach(m => {
 const title = lang === 'vi' ? m.title_vi : (m.title_ko || m.title_vi);
 const content = lang === 'vi' ? m.content_vi : (m.content_ko || m.content_vi);
-const adminBtns = isAdmin
-? '' + t.edit + ' ' +
-'' + t.del + ''
-: '';
-return '' +
-'' + m.code + '' +
-'' + title + '' +
-'' + (content.length > 130 ? content.substring(0, 130) + '...' : content) + '' +
-'' +
-'' + t.readMore + '' +
-adminBtns +
-'';
-}).join('');
+const card = el('div', 'card');
+const top = el('div');
+top.appendChild(el('span', 'tag', m.code));
+top.appendChild(el('h3', '', title));
+top.appendChild(el('p', '', content.length > 130 ? content.substring(0, 130) + '...' : content));
+const footer = el('div', 'card-footer');
+const btnRead = el('button', 'btn-primary', t.readMore);
+btnRead.onclick = () => viewManual(m.id);
+footer.appendChild(btnRead);
+if (isAdmin) {
+const btnEdit = el('button', 'btn-outline', t.edit);
+btnEdit.onclick = () => openEditorModal(m.id);
+const btnDel = el('button', 'btn-danger', t.del);
+btnDel.onclick = () => deleteManual(m.id);
+footer.appendChild(btnEdit);
+footer.appendChild(btnDel);
+}
+card.appendChild(top);
+card.appendChild(footer);
+list.appendChild(card);
+});
 }
 function viewManual(id) {
 const m = manuals.find(item => item.id === id);
 if (!m) return;
-document.getElementById('view-code').innerText = m.code;
-document.getElementById('view-title').innerText = lang === 'vi' ? m.title_vi : (m.title_ko || m.title_vi);
-document.getElementById('view-content').innerText = lang === 'vi' ? m.content_vi : (m.content_ko || m.content_vi);
+document.getElementById('view-code').textContent = m.code;
+document.getElementById('view-title').textContent = lang === 'vi' ? m.title_vi : (m.title_ko || m.title_vi);
+document.getElementById('view-content').textContent = lang === 'vi' ? m.content_vi : (m.content_ko || m.content_vi);
 document.getElementById('view-modal').classList.add('open');
 }
 function openLoginModal() {
@@ -330,7 +345,7 @@ closeModal('login-modal');
 applyLanguage();
 } else {
 const err = document.getElementById('login-error');
-err.innerText = I18N[lang].loginErr;
+err.textContent = I18N[lang].loginErr;
 err.style.display = 'block';
 }
 }
@@ -394,12 +409,14 @@ function closeModal(id) {
 document.getElementById(id).classList.remove('open');
 }
 function renderQuizTabs() {
-if (typeof QUIZ_DATA === 'undefined') return;
 const container = document.getElementById('quiz-tabs');
-container.innerHTML = QUIZ_DATA.map(q =>
-'' +
-(lang === 'vi' ? q.name_vi : q.name_ko) + ''
-).join('');
+container.innerHTML = '';
+if (typeof QUIZ_DATA === 'undefined') return;
+QUIZ_DATA.forEach(q => {
+const btn = el('button', q.id === currentQuizId ? 'btn-primary' : 'btn-outline', lang === 'vi' ? q.name_vi : q.name_ko);
+btn.onclick = () => selectQuiz(q.id);
+container.appendChild(btn);
+});
 }
 function selectQuiz(id) {
 currentQuizId = id;
@@ -408,30 +425,48 @@ renderQuiz();
 }
 function renderQuiz() {
 const box = document.getElementById('quiz-container');
+box.innerHTML = '';
 if (typeof QUIZ_DATA === 'undefined') {
-box.innerHTML = 'Chưa tải được file quiz_data.js';
+box.textContent = 'Chưa tải được file quiz_data.js';
 return;
 }
 const quiz = QUIZ_DATA.find(q => q.id === currentQuizId);
 if (!quiz) return;
 const t = I18N[lang];
-const qHtml = quiz.questions.map((item, qIdx) => {
-const qText = lang === 'vi' ? item.q_vi : item.q_ko;
+const scoreDiv = el('div');
+scoreDiv.id = 'score-result';
+box.appendChild(scoreDiv);
+const heading = el('h2', '', lang === 'vi' ? quiz.name_vi : quiz.name_ko);
+heading.style.marginTop = '0';
+box.appendChild(heading);
+quiz.questions.forEach((item, qIdx) => {
+const qBlock = el('div', 'q-item');
+qBlock.appendChild(el('div', 'q-title', lang === 'vi' ? item.q_vi : item.q_ko));
 const opts = lang === 'vi' ? item.options_vi : item.options_ko;
-const optsHtml = opts.map((opt, oIdx) =>
-'' +
-' ' + opt +
-''
-).join('');
-return '' + qText + '' + optsHtml + '';
-}).join('');
-box.innerHTML = '' +
-'' + (lang === 'vi' ? quiz.name_vi : quiz.name_ko) + '' +
-qHtml +
-'' +
-'' + t.submitQuiz + '' +
-'' + t.resetQuiz + '' +
-'';
+opts.forEach((opt, oIdx) => {
+const lbl = el('label', 'opt-label');
+lbl.id = 'opt-' + qIdx + '-' + oIdx;
+const radio = document.createElement('input');
+radio.type = 'radio';
+radio.name = 'q_' + qIdx;
+radio.value = oIdx;
+lbl.appendChild(radio);
+lbl.appendChild(document.createTextNode(' ' + opt));
+qBlock.appendChild(lbl);
+});
+box.appendChild(qBlock);
+});
+const btnRow = el('div');
+btnRow.style.marginTop = '20px';
+btnRow.style.display = 'flex';
+btnRow.style.gap = '10px';
+const btnSub = el('button', 'btn-success', t.submitQuiz);
+btnSub.onclick = gradeQuiz;
+const btnRes = el('button', 'btn-outline', t.resetQuiz);
+btnRes.onclick = renderQuiz;
+btnRow.appendChild(btnSub);
+btnRow.appendChild(btnRes);
+box.appendChild(btnRow);
 }
 function gradeQuiz() {
 const quiz = QUIZ_DATA.find(q => q.id === currentQuizId);
@@ -450,9 +485,9 @@ if (chosen === item.answer) correctCount++;
 });
 const total = quiz.questions.length;
 const score = Math.round((correctCount / total) * 100);
-document.getElementById('score-result').innerHTML =
-'' + t.scoreText + ' ' + correctCount + '/' + total + ' (' + score + '/100)';
+const res = document.getElementById('score-result');
+res.innerHTML = '';
+res.appendChild(el('div', 'score-banner', t.scoreText + ' ' + correctCount + '/' + total + ' (' + score + '/100)'));
 window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 applyLanguage();
-
