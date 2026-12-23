@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAT - Manual & Training Portal</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #0a355c;
+      --accent: #e67e22;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .logo-box { display: flex; align-items: center; gap: 12px; }
+    .logo-badge {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 2px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border-left: 5px solid var(--accent);
+    }
+    .logo-sub { font-size: 14px; opacity: 0.9; }
+
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .btn-nav { background: rgba(255,255,255,0.15); color: #fff; }
+    .btn-nav.active, .btn-nav:hover { background: #fff; color: var(--primary); }
+    .btn-lang { background: var(--accent); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+
+    /* Container */
+    main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Search & Cards */
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      background: var(--card); padding: 16px; border-radius: 10px;
+      border: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .toolbar input {
+      flex: 1; min-width: 240px; padding: 10px 14px;
+      border: 1px solid var(--border); border-radius: 6px; font-size: 15px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .tag {
+      display: inline-block; background: #e0f2fe; color: var(--primary);
+      font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px;
+    }
+    .card h3 { margin: 4px 0 8px; font-size: 17px; }
+    .card p { color: var(--muted); font-size: 14px; line-height: 1.5; white-space: pre-line; }
+    .card-footer { margin-top: 14px; display: flex; gap: 8px; justify-content: flex-end; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+      align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; width: 100%; max-width: 680px; max-height: 88vh;
+      overflow-y: auto; border-radius: 12px; padding: 24px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px;
+    }
+
+    /* Quiz */
+    .quiz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .quiz-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+    .q-item { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .q-item:last-child { border-bottom: none; }
+    .q-title { font-weight: 700; margin-bottom: 10px; }
+    .opt-label {
+      display: block; padding: 8px 12px; border: 1px solid var(--border);
+      border-radius: 6px; margin-bottom: 6px; cursor: pointer;
+    }
+    .opt-label:hover { background: #f8fafc; }
+    .opt-correct { background: #dcfce7 !important; border-color: var(--success) !important; }
+    .opt-wrong { background: #fee2e2 !important; border-color: var(--danger) !important; }
+    .score-banner {
+      padding: 16px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe;
+      font-size: 18px; font-weight: 700; margin-bottom: 16px; color: var(--primary);
+    }
+    .admin-bar {
+      background: #fef3c7; border: 1px solid #fde68a; padding: 12px 16px;
+      border-radius: 8px; margin-bottom: 16px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-box">
+    <div class="logo-badge">FAT</div>
+    <div class="logo-sub" id="ui-subtitle">Hệ thống Tài liệu & Kiểm tra</div>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-nav active" onclick="switchTab('manuals')" id="tab-manuals">Tài liệu (Manual)</button>
+    <button class="btn-nav" onclick="switchTab('tests')" id="tab-tests">Kiểm tra (LOTO / 1번~)</button>
+    <button class="btn-nav" onclick="openLoginModal()" id="btn-login-status">Đăng nhập Admin</button>
+    <button class="btn-lang" onclick="toggleLang()" id="btn-lang">한국어 / VI</button>
+  </div>
+</header>
+
+<main>
+  <!-- ADMIN BAR (Chỉ hiện khi đăng nhập Khang / 1234) -->
+  <div class="admin-bar" id="admin-bar" style="display:none;">
+    <span id="ui-admin-welcome">Xin chào, <strong>Khang</strong> (Chế độ chỉnh sửa Manual)</span>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn-success" onclick="openEditorModal()" id="ui-btn-add">+ Thêm Manual mới</button>
+      <button class="btn-outline" onclick="exportData()" id="ui-btn-export">Xuất dữ liệu (JSON)</button>
+      <button class="btn-danger" onclick="logoutAdmin()" id="ui-btn-logout">Đăng xuất</button>
+    </div>
+  </div>
+
+  <!-- SECTION 1: MANUALS -->
+  <section id="sec-manuals" class="section active">
+    <div class="toolbar">
+      <input type="text" id="search-input" oninput="renderManuals()" placeholder="Tìm kiếm tiêu đề, mã tài liệu, nội dung..." />
+    </div>
+    <div class="grid" id="manual-list"></div>
+  </section>
+
+  <!-- SECTION 2: TESTS -->
+  <section id="sec-tests" class="section">
+    <div class="quiz-tabs" id="quiz-tabs"></div>
+    <div class="quiz-box" id="quiz-container"></div>
+  </section>
+</main>
+
+<!-- MODAL: XEM CHI TIẾT MANUAL -->
+<div class="modal-backdrop" id="view-modal">
+  <div class="modal">
+    <span class="tag" id="view-code"></span>
+    <h2 id="view-title" style="margin-top:4px;"></h2>
+    <div id="view-content" style="white-space:pre-line; line-height:1.6; margin:16px 0;"></div>
+    <div style="text-align:right;">
+      <button class="btn-primary" onclick="closeModal('view-modal')" id="ui-btn-close">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ĐĂNG NHẬP -->
+<div class="modal-backdrop" id="login-modal">
+  <div class="modal" style="max-width:400px;">
+    <h3 id="ui-login-title">Đăng nhập Quản trị (Admin)</h3>
+    <div class="form-group">
+      <label id="ui-lbl-user">Tài khoản</label>
+      <input type="text" id="login-user" placeholder="Khang" />
+    </div>
+    <div class="form-group">
+      <label id="ui-lbl-pass">Mật khẩu</label>
+      <input type="password" id="login-pass" placeholder="••••" />
+    </div>
+    <p id="login-error" style="color:var(--danger); font-size:13px; display:none;"></p>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn-outline" onclick="closeModal('login-modal')" id="ui-btn-cancel1">Hủy</button>
+      <button class="btn-primary" onclick="handleLogin()" id="ui-btn-submit-login">Đăng nhập</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: THÊM / SỬA MANUAL -->
+<div class="modal-backdrop" id="editor-modal">
+  <div class="modal">
+    <h3 id="editor-modal-title">Thêm / Sửa Tài liệu</h3>
+    <input type="hidden" id="edit-id" />
+    <div class="form-group">
+      <label id="ui-lbl-code">Mã tài liệu / Phân loại</label>
+      <input type="text" id="edit-code" placeholder="VD: SOP-01 / LOTO" />
+    </div>
+    <div class="form-group">
+      <label>Tiêu đề (Tiếng Việt)</label>
+      <input type="text" id="edit-title-vi" />
+    </div>
+    <div class="form-group">
+      <label>제목 (한국어)</label>
+      <input type="text" id="edit-title-ko" />
+    </div>
+    <div class="form-group">
+      <label>Nội dung chi tiết (Tiếng Việt)</label>
+      <textarea id="edit-content-vi" rows="5"></textarea>
+    </div>
+    <div class="form-group">
+      <label>상세 내용 (한국어)</label>
+      <textarea id="edit-content-ko" rows="5"></textarea>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn-outline" onclick="closeModal('editor-modal')" id="ui-btn-cancel2">Hủy</button>
+      <button class="btn-success" onclick="saveManual()" id="ui-btn-save">Lưu tài liệu</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ================= DỮ LIỆU MẪU (SẼ THAY BẰNG TÀI LIỆU THẬT Ở BƯỚC 2) =================
+  const DEFAULT_MANUALS = [
+    {
+      id: 1,
+      code: "SAFETY-LOTO",
+      title_vi: "Quy trình khóa an toàn LOTO (Lockout / Tagout)",
+      title_ko: "LOTO 안전 잠금 절차 (Lockout / Tagout)",
+Hãy thận trọng khi sử dụng mã.
+content_vi: "1. Thông báo cho người vận hành trước khi tắt máy.\n2. Ngắt nguồn điện chính và xả năng lượng dư.\n3. Gắn ổ khóa cá nhân và thẻ cảnh báo LOTO.\n4. Kiểm tra thử nút khởi động để đảm bảo thiết bị đã ngắt hoàn toàn.",
+content_ko: "1. 설비 정지 전 작업자에게 통보합니다.\n2. 주 전원을 차단하고 잔류 에너지를 방출합니다.\n3. 개인 잠금장치와 LOTO 경고 태그를 부착합니다.\n4. 기동 버튼을 테스트하여 완전히 차단되었는지 확인합니다."
+},
+{
+id: 2,
+code: "OP-01",
+title_vi: "Hướng dẫn vận hành thiết bị cơ bản",
+title_ko: "설비 기본 운전 매뉴얼",
+content_vi: "Kiểm tra áp suất khí nén (0.5 ~ 0.7 MPa), nguồn điện và cảm biến an toàn cửa trước khi chuyển sang chế độ AUTO.",
+content_ko: "AUTO 모드 전환 전 공압(0.5 ~ 0.7 MPa), 전원 및 도어 안전 센서를 확인하십시오."
+}
+];
+const QUIZ_DATA = [
+{
+id: "LOTO",
+name_vi: "Đề kiểm tra LOTO",
+name_ko: "LOTO 평가 시험",
+questions: [
+{
+q_vi: "Câu 1: Mục đích chính của quy trình LOTO là gì?",
+q_ko: "문제 1: LOTO 절차의 주요 목적은 무엇입니까?",
+options_vi: ["Tăng tốc độ chạy máy", "Ngăn chặn nguồn năng lượng khởi động bất ngờ khi bảo trì", "Tiết kiệm điện năng"],
+options_ko: ["설비 가동 속도 향상", "보수 작업 중 예기치 않은 에너지 가동 방지", "전력 절감"],
+answer: 1
+},
+{
+q_vi: "Câu 2: Sau khi gắn khóa LOTO, bước bắt buộc tiếp theo là gì?",
+q_ko: "문제 2: LOTO 잠금장치 부착 후 필수 다음 단계는 무엇입니까?",
+options_vi: ["Thử nhấn nút khởi động để xác nhận đã ngắt điện", "Rời khỏi khu vực ngay", "Tháo thẻ cảnh báo"],
+options_ko: ["전원 차단을 확인하기 위해 기동 버튼 테스트", "즉시 작업 구역 이탈", "경고 태그 제거"],
+answer: 0
+}
+]
+},
+{
+id: "1번",
+name_vi: "Đề số 1 (1번)",
+name_ko: "1번 시험",
+questions: [
+{
+q_vi: "Câu 1: Khi phát hiện bất thường trên thiết bị, thao tác đầu tiên cần làm là gì?",
+q_ko: "문제 1: 설비 이상 발견 시 가장 먼저 해야 할 조치는 무엇입니까?",
+options_vi: ["Nhấn nút dừng khẩn cấp (EMG) và báo quản lý", "Tự ý tháo vỏ máy kiểm tra khi đang chạy", "Bỏ qua và tiếp tục sản xuất"],
+options_ko: ["비상정지(EMG) 버튼을 누르고 관리자에게 보고", "가동 중 임의로 커버 분해 점검", "무시하고 계속 생산"],
+answer: 0
+}
+]
+}
+];
+// ================= TRẠNG THÁI ỨNG DỤNG =================
+let lang = 'vi';
+let isAdmin = sessionStorage.getItem('fat_admin') === 'true';
+let manuals = JSON.parse(localStorage.getItem('fat_manuals')) || DEFAULT_MANUALS;
+let currentQuizId = QUIZ_DATA[0].id;
+const I18N = {
+vi: {
+subtitle: "Hệ thống Tài liệu & Kiểm tra",
+tabManuals: "Tài liệu (Manual)",
+tabTests: "Kiểm tra (LOTO / 1번~)",
+loginBtn: "Đăng nhập Admin",
+loggedInBtn: "Admin: Khang",
+searchPlaceholder: "Tìm kiếm tiêu đề, mã tài liệu, nội dung...",
+readMore: "Xem chi tiết",
+edit: "Sửa",
+del: "Xóa",
+close: "Đóng",
+submitQuiz: "Nộp bài & Chấm điểm",
+resetQuiz: "Làm lại",
+scoreText: "Kết quả của bạn:",
+confirmDel: "Bạn có chắc muốn xóa tài liệu này?",
+loginErr: "Sai tài khoản hoặc mật khẩu!"
+},
+ko: {
+subtitle: "매뉴얼 및 평가 시스템",
+tabManuals: "매뉴얼 (Manual)",
+tabTests: "시험 평가 (LOTO / 1번~)",
+loginBtn: "관리자 로그인",
+loggedInBtn: "관리자: Khang",
+searchPlaceholder: "제목, 문서 코드, 내용 검색...",
+readMore: "상세 보기",
+edit: "수정",
+del: "삭제",
+close: "닫기",
+submitQuiz: "제출 및 채점",
+resetQuiz: "다시 풀기",
+scoreText: "평가 결과:",
+confirmDel: "이 매뉴얼을 삭제하시겠습니까?",
+loginErr: "아이디 또는 비밀번호가 일치하지 않습니다!"
+}
+};
+// ================= ĐIỀU HƯỚNG & NGÔN NGỮ =================
+function toggleLang() {
+lang = lang === 'vi' ? 'ko' : 'vi';
+applyLanguage();
+}
+function applyLanguage() {
+const t = I18N[lang];
+document.getElementById('ui-subtitle').innerText = t.subtitle;
+document.getElementById('tab-manuals').innerText = t.tabManuals;
+document.getElementById('tab-tests').innerText = t.tabTests;
+document.getElementById('btn-login-status').innerText = isAdmin ? t.loggedInBtn : t.loginBtn;
+document.getElementById('search-input').placeholder = t.searchPlaceholder;
+document.getElementById('ui-btn-close').innerText = t.close;
+document.getElementById('admin-bar').style.display = isAdmin ? 'flex' : 'none';
+renderManuals();
+renderQuizTabs();
+renderQuiz();
+}
+function switchTab(tab) {
+document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+document.querySelectorAll('.btn-nav').forEach(b => b.classList.remove('active'));
+document.getElementById('sec-' + tab).classList.add('active');
+document.getElementById('tab-' + tab).classList.add('active');
+}
+// ================= TÀI LIỆU & TÌM KIẾM =================
+function renderManuals() {
+const keyword = document.getElementById('search-input').value.toLowerCase().trim();
+const list = document.getElementById('manual-list');
+const t = I18N[lang];
+const filtered = manuals.filter(m =>
+m.code.toLowerCase().includes(keyword) ||
+m.title_vi.toLowerCase().includes(keyword) ||
+m.title_ko.toLowerCase().includes(keyword) ||
+m.content_vi.toLowerCase().includes(keyword) ||
+m.content_ko.toLowerCase().includes(keyword)
+);
+list.innerHTML = filtered.map(m => {
+const title = lang === 'vi' ? m.title_vi : (m.title_ko || m.title_vi);
+const content = lang === 'vi' ? m.content_vi : (m.content_ko || m.content_vi);
+return `
+
+
+${m.code}
+${title}
+${content.length > 130 ? content.substring(0, 130) + '...' : content}
+${t.readMore}
+${isAdmin ? <button class="btn-outline" onclick="openEditorModal(${m.id})">${t.edit}</button> <button class="btn-danger" onclick="deleteManual(${m.id})">${t.del}</button> : ''}
+
+
+`;
+}).join('');
+}
+function viewManual(id) {
+const m = manuals.find(item => item.id === id);
+if (!m) return;
+document.getElementById('view-code').innerText = m.code;
+document.getElementById('view-title').innerText = lang === 'vi' ? m.title_vi : (m.title_ko || m.title_vi);
+document.getElementById('view-content').innerText = lang === 'vi' ? m.content_vi : (m.content_ko || m.content_vi);
+document.getElementById('view-modal').classList.add('open');
+}
+// ================= ADMIN: ĐĂNG NHẬP & THÊM/SỬA =================
+function openLoginModal() {
+if (isAdmin) return;
+document.getElementById('login-error').style.display = 'none';
+document.getElementById('login-modal').classList.add('open');
+}
+function handleLogin() {
+const u = document.getElementById('login-user').value.trim();
+const p = document.getElementById('login-pass').value.trim();
+if (u === 'Khang' && p === '1234') {
+isAdmin = true;
+sessionStorage.setItem('fat_admin', 'true');
+closeModal('login-modal');
+applyLanguage();
+} else {
+const err = document.getElementById('login-error');
+err.innerText = I18N[lang].loginErr;
+err.style.display = 'block';
+}
+}
+function logoutAdmin() {
+isAdmin = false;
+sessionStorage.removeItem('fat_admin');
+applyLanguage();
+}
+function openEditorModal(id = null) {
+document.getElementById('edit-id').value = id || '';
+if (id) {
+const m = manuals.find(x => x.id === id);
+document.getElementById('edit-code').value = m.code;
+document.getElementById('edit-title-vi').value = m.title_vi;
+document.getElementById('edit-title-ko').value = m.title_ko;
+document.getElementById('edit-content-vi').value = m.content_vi;
+document.getElementById('edit-content-ko').value = m.content_ko;
+} else {
+document.getElementById('edit-code').value = '';
+document.getElementById('edit-title-vi').value = '';
+document.getElementById('edit-title-ko').value = '';
+document.getElementById('edit-content-vi').value = '';
+document.getElementById('edit-content-ko').value = '';
+}
+document.getElementById('editor-modal').classList.add('open');
+}
+function saveManual() {
+const idVal = document.getElementById('edit-id').value;
+const item = {
+id: idVal ? Number(idVal) : Date.now(),
+code: document.getElementById('edit-code').value.trim() || 'MANUAL',
+title_vi: document.getElementById('edit-title-vi').value.trim(),
+title_ko: document.getElementById('edit-title-ko').value.trim(),
+content_vi: document.getElementById('edit-content-vi').value.trim(),
+content_ko: document.getElementById('edit-content-ko').value.trim()
+};
+if (idVal) {
+const idx = manuals.findIndex(x => x.id === Number(idVal));
+manuals[idx] = item;
+} else {
+manuals.unshift(item);
+}
+localStorage.setItem('fat_manuals', JSON.stringify(manuals));
+closeModal('editor-modal');
+renderManuals();
+}
+function deleteManual(id) {
+if (!confirm(I18N[lang].confirmDel)) return;
+manuals = manuals.filter(x => x.id !== id);
+localStorage.setItem('fat_manuals', JSON.stringify(manuals));
+renderManuals();
+}
+function exportData() {
+const blob = new Blob([JSON.stringify(manuals, null, 2)], { type: 'application/json' });
+const a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = 'fat_manuals_backup.json';
+a.click();
+}
+function closeModal(id) {
+document.getElementById(id).classList.remove('open');
+}
+// ================= KIỂM TRA & CHẤM ĐIỂM =================
+function renderQuizTabs() {
+const container = document.getElementById('quiz-tabs');
+container.innerHTML = QUIZ_DATA.map(q => <button class="${q.id === currentQuizId ? 'btn-primary' : 'btn-outline'}" onclick="selectQuiz('${q.id}')"> ${lang === 'vi' ? q.name_vi : q.name_ko} </button>).join('');
+}
+function selectQuiz(id) {
+currentQuizId = id;
+renderQuizTabs();
+renderQuiz();
+}
+function renderQuiz() {
+const quiz = QUIZ_DATA.find(q => q.id === currentQuizId);
+const t = I18N[lang];
+const box = document.getElementById('quiz-container');
+box.innerHTML = <div id="score-result"></div> <h2 style="margin-top:0;">${lang === 'vi' ? quiz.name_vi : quiz.name_ko}</h2> ${quiz.questions.map((item, qIdx) => { const qText = lang === 'vi' ? item.q_vi : item.q_ko; const opts = lang === 'vi' ? item.options_vi : item.options_ko; return
+
+${qText}
+${opts.map((opt, oIdx) => `
+${opt}
+).join('')} </div> ;
+}).join('')}
+
+${t.submitQuiz}
+${t.resetQuiz}
+
+`;
+}
+function gradeQuiz() {
+const quiz = QUIZ_DATA.find(q => q.id === currentQuizId);
+const t = I18N[lang];
+let correctCount = 0;
+quiz.questions.forEach((item, qIdx) => {
+const selected = document.querySelector(input[name="q_${qIdx}"]:checked);
+const chosen = selected ? Number(selected.value) : -1;
+item.options_vi.forEach((_, oIdx) => {
+const lbl = document.getElementById(opt-${qIdx}-${oIdx});
+lbl.classList.remove('opt-correct', 'opt-wrong');
+if (oIdx === item.answer) lbl.classList.add('opt-correct');
+else if (oIdx === chosen && chosen !== item.answer) lbl.classList.add('opt-wrong');
+});
+if (chosen === item.answer) correctCount++;
+});
+const total = quiz.questions.length;
+const score = Math.round((correctCount / total) * 100);
+document.getElementById('score-result').innerHTML = <div class="score-banner"> ${t.scoreText} ${correctCount}/${total} (${score}/100) </div>;
+}
+// Khởi chạy ban đầu
+applyLanguage();
