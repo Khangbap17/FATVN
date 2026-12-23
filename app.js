@@ -11,9 +11,8 @@ const DEFAULT_MANUALS = [
 
 let lang = 'vi';
 let isAdmin = sessionStorage.getItem('fat_admin') === 'true';
-let manuals = JSON.parse(localStorage.getItem('fat_manuals')) || DEFAULT_MANUALS;
+let manuals = JSON.parse(localStorage.getItem('fat_manuals_v2')) || (typeof MANUAL_DATA !== 'undefined' ? MANUAL_DATA : DEFAULT_MANUALS);
 let currentQuizId = (typeof QUIZ_DATA !== 'undefined' && QUIZ_DATA.length > 0) ? QUIZ_DATA[0].id : '';
-
 const I18N = {
   vi: {
     subtitle: "Hệ thống Tài liệu & Kiểm tra",
