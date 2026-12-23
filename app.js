@@ -2,6 +2,7 @@ const DEFAULT_MANUALS = [
   {
     id: 1,
     code: "SAFETY-LOTO",
+    file: "",
     title_vi: "Quy trình khóa an toàn LOTO (Lockout / Tagout)",
     title_ko: "LOTO 안전 잠금 절차 (Lockout / Tagout)",
     content_vi: "1. Tuân thủ nguyên tắc 1.1.1 (1 người - 1 ổ khóa - 1 chìa khóa).\n2. Nhà thầu sử dụng ổ khóa màu đỏ.\n3. Kiểm tra thử nút khởi động để xác nhận đã ngắt hoàn toàn năng lượng trước khi thao tác.",
@@ -11,8 +12,9 @@ const DEFAULT_MANUALS = [
 
 let lang = 'vi';
 let isAdmin = sessionStorage.getItem('fat_admin') === 'true';
-let manuals = JSON.parse(localStorage.getItem('fat_manuals_v2')) || (typeof MANUAL_DATA !== 'undefined' ? MANUAL_DATA : DEFAULT_MANUALS);
+let manuals = JSON.parse(localStorage.getItem('fat_manuals_v4')) || (typeof MANUAL_DATA !== 'undefined' ? MANUAL_DATA : DEFAULT_MANUALS);
 let currentQuizId = (typeof QUIZ_DATA !== 'undefined' && QUIZ_DATA.length > 0) ? QUIZ_DATA[0].id : '';
+
 const I18N = {
   vi: {
     subtitle: "Hệ thống Tài liệu & Kiểm tra",
@@ -21,7 +23,8 @@ const I18N = {
     loginBtn: "Đăng nhập Admin",
     loggedInBtn: "Admin: Khang",
     searchPlaceholder: "Tìm kiếm tiêu đề, mã tài liệu, nội dung...",
-    readMore: "Xem chi tiết",
+    readMore: "Xem chi tiết & Hình ảnh",
+    openFull: "Mở toàn màn hình",
     edit: "Sửa",
     del: "Xóa",
     close: "Đóng",
@@ -38,7 +41,8 @@ const I18N = {
     loginBtn: "관리자 로그인",
     loggedInBtn: "관리자: Khang",
     searchPlaceholder: "제목, 문서 코드, 내용 검색...",
-    readMore: "상세 보기",
+    readMore: "상세 및 이미지 보기",
+    openFull: "전체 화면으로 열기",
     edit: "수정",
     del: "삭제",
     close: "닫기",
@@ -108,15 +112,17 @@ function renderManuals() {
     top.appendChild(el('p', '', content.length > 130 ? content.substring(0, 130) + '...' : content));
 
     const footer = el('div', 'card-footer');
+    footer.style.flexWrap = 'wrap';
+
     const btnRead = el('button', 'btn-primary', t.readMore);
-    btnRead.onclick = () => viewManual(m.id);
+    btnRead.addEventListener('click', function() { viewManual(m.id); });
     footer.appendChild(btnRead);
 
     if (isAdmin) {
       const btnEdit = el('button', 'btn-outline', t.edit);
-      btnEdit.onclick = () => openEditorModal(m.id);
+      btnEdit.addEventListener('click', function() { openEditorModal(m.id); });
       const btnDel = el('button', 'btn-danger', t.del);
-      btnDel.onclick = () => deleteManual(m.id);
+      btnDel.addEventListener('click', function() { deleteManual(m.id); });
       footer.appendChild(btnEdit);
       footer.appendChild(btnDel);
     }
@@ -130,9 +136,38 @@ function renderManuals() {
 function viewManual(id) {
   const m = manuals.find(item => item.id === id);
   if (!m) return;
+  const t = I18N[lang];
+  const modalBox = document.querySelector('#view-modal .modal');
+  modalBox.style.maxWidth = '950px';
+
   document.getElementById('view-code').textContent = m.code;
   document.getElementById('view-title').textContent = lang === 'vi' ? m.title_vi : (m.title_ko || m.title_vi);
-  document.getElementById('view-content').textContent = lang === 'vi' ? m.content_vi : (m.content_ko || m.content_vi);
+
+  const container = document.getElementById('view-content');
+  container.innerHTML = '';
+
+  const textDiv = el('div', '', lang === 'vi' ? m.content_vi : (m.content_ko || m.content_vi));
+  textDiv.style.marginBottom = '16px';
+  container.appendChild(textDiv);
+
+  const fileUrl = m.file || m.pdf || '';
+  if (fileUrl) {
+    const bar = el('div');
+    bar.style.marginBottom = '10px';
+    const openBtn = el('button', 'btn-success', t.openFull);
+    openBtn.addEventListener('click', function() { window.open(encodeURI(fileUrl), '_blank'); });
+    bar.appendChild(openBtn);
+    container.appendChild(bar);
+
+    const frame = document.createElement('iframe');
+    frame.src = encodeURI(fileUrl);
+    frame.style.width = '100%';
+    frame.style.height = '65vh';
+    frame.style.border = '1px solid #cbd5e1';
+    frame.style.borderRadius = '8px';
+    container.appendChild(frame);
+  }
+
   document.getElementById('view-modal').classList.add('open');
 }
 
@@ -184,9 +219,11 @@ function openEditorModal(id) {
 
 function saveManual() {
   const idVal = document.getElementById('edit-id').value;
+  const oldItem = idVal ? manuals.find(x => x.id === Number(idVal)) : null;
   const item = {
     id: idVal ? Number(idVal) : Date.now(),
     code: document.getElementById('edit-code').value.trim() || 'MANUAL',
+    file: oldItem ? (oldItem.file || oldItem.pdf || '') : '',
     title_vi: document.getElementById('edit-title-vi').value.trim(),
     title_ko: document.getElementById('edit-title-ko').value.trim(),
     content_vi: document.getElementById('edit-content-vi').value.trim(),
@@ -198,7 +235,7 @@ function saveManual() {
   } else {
     manuals.unshift(item);
   }
-  localStorage.setItem('fat_manuals', JSON.stringify(manuals));
+  localStorage.setItem('fat_manuals_v4', JSON.stringify(manuals));
   closeModal('editor-modal');
   renderManuals();
 }
@@ -206,7 +243,7 @@ function saveManual() {
 function deleteManual(id) {
   if (!confirm(I18N[lang].confirmDel)) return;
   manuals = manuals.filter(x => x.id !== id);
-  localStorage.setItem('fat_manuals', JSON.stringify(manuals));
+  localStorage.setItem('fat_manuals_v4', JSON.stringify(manuals));
   renderManuals();
 }
 
@@ -247,47 +284,42 @@ function renderQuiz() {
   box.innerHTML = '';
   if (typeof QUIZ_DATA === 'undefined') {
     box.textContent = 'Chưa tải được file quiz_data.js';
-    return;
-  }
-  const quiz = QUIZ_DATA.find(q => q.id === currentQuizId);
-  if (!quiz) return;
-  const t = I18N[lang];
 
-  const scoreDiv = el('div');
-  scoreDiv.id = 'score-result';
-  box.appendChild(scoreDiv);
-
-  const heading = el('h2', '', lang === 'vi' ? quiz.name_vi : quiz.name_ko);
-  heading.style.marginTop = '0';
-  box.appendChild(heading);
-
-  quiz.questions.forEach((item, qIdx) => {
-    const qBlock = el('div', 'q-item');
-    qBlock.appendChild(el('div', 'q-title', lang === 'vi' ? item.q_vi : item.q_ko));
-
-    const opts = lang === 'vi' ? item.options_vi : item.options_ko;
-    opts.forEach((opt, oIdx) => {
-      const lbl = el('label', 'opt-label');
-      lbl.id = 'opt-' + qIdx + '-' + oIdx;
-      const radio = document.createElement('input');
-      radio.type = 'radio';
-      radio.name = 'q_' + qIdx;
-      radio.value = oIdx;
-      lbl.appendChild(radio);
-      lbl.appendChild(document.createTextNode(' ' + opt));
-      qBlock.appendChild(lbl);
-    });
-    box.appendChild(qBlock);
-  });
-
-  const btnRow = el('div');
-  btnRow.style.marginTop = '20px';
-  btnRow.style.display = 'flex';
-  btnRow.style.gap = '10px';
-
-  const btnSub = el('button', 'btn-success', t.submitQuiz);
-  btnSub.addEventListener('click', gradeQuiz);
-  const btnRes = el('button', 'btn-outline', t.resetQuiz);
+return;
+}
+const quiz = QUIZ_DATA.find(q => q.id === currentQuizId);
+if (!quiz) return;
+const t = I18N[lang];
+const scoreDiv = el('div');
+scoreDiv.id = 'score-result';
+box.appendChild(scoreDiv);
+const heading = el('h2', '', lang === 'vi' ? quiz.name_vi : quiz.name_ko);
+heading.style.marginTop = '0';
+box.appendChild(heading);
+quiz.questions.forEach((item, qIdx) => {
+const qBlock = el('div', 'q-item');
+qBlock.appendChild(el('div', 'q-title', lang === 'vi' ? item.q_vi : item.q_ko));
+const opts = lang === 'vi' ? item.options_vi : item.options_ko;
+opts.forEach((opt, oIdx) => {
+const lbl = el('label', 'opt-label');
+lbl.id = 'opt-' + qIdx + '-' + oIdx;
+const radio = document.createElement('input');
+radio.type = 'radio';
+radio.name = 'q_' + qIdx;
+radio.value = oIdx;
+lbl.appendChild(radio);
+lbl.appendChild(document.createTextNode(' ' + opt));
+qBlock.appendChild(lbl);
+});
+box.appendChild(qBlock);
+});
+const btnRow = el('div');
+btnRow.style.marginTop = '20px';
+btnRow.style.display = 'flex';
+btnRow.style.gap = '10px';
+const btnSub = el('button', 'btn-success', t.submitQuiz);
+btnSub.addEventListener('click', gradeQuiz);
+const btnRes = el('button', 'btn-outline', t.resetQuiz);
 btnRes.addEventListener('click', renderQuiz);
 btnRow.appendChild(btnSub);
 btnRow.appendChild(btnRes);
