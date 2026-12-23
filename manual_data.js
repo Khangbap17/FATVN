@@ -29,7 +29,7 @@ const MANUAL_DATA = [
   {
     id: 104,
     code: "JFATCOMM-SOP",
-    file: "JFatComm Manual(VN).pptx",
+    file: "JFatComm_Manual.pdf",
     title_vi: "Hướng dẫn sử dụng phần mềm truyền thông JFatComm (Ver 2024.10.10)",
     title_ko: "통신 프로그램 JFatComm 사용 설명서 (Ver 2024.10.10)",
     content_vi: "1. NETWORK METHOD & SETTING:\n- Socket: Truyền dữ liệu giữa 2 PC (IP/Port mặc định 127.0.0.1 : 3000, chọn Server hoặc Client).\n- PLC Melsec: Truyền dữ liệu giữa PC và PLC (cài đặt Station Number khớp Communication Setup Utility).\n- Internal: Giao tiếp nội bộ giữa các chương trình trên cùng 1 PC.\n- Mnetg: Truyền qua cáp quang (cài đặt CH và Network).\n\n2. SEQUENCE EDITOR:\n- Command: Input (vùng đọc từ PLC, tạo file CommRead??) / Output (vùng ghi từ PC, tạo file CommWrite??) lưu tại thư mục Share File Location (VD: D:\\Alignment\\JFatcomm).\n- Start Address & Size: Địa chỉ bắt đầu (ZR hoặc D) và kích thước vùng nhớ tính theo Word (VD: Start ZR3000, Size 200 -> ZR3000 ~ ZR3199).\n\n3. SEQUENCE GROUP & DATA TYPE:\n- Add Seq / Del Seq: Thêm/xóa tín hiệu vào bảng INPUT/OUTPUT.\n- Add Group / Copy Group: Chia nhóm theo từng Aligner (VD: Size 200 chia cho 4 Aligner thì mỗi Aligner chiếm Size 50).\n- Kiểu dữ liệu (Type): Bit (1 bit: 0/1), Byte (8 bit: -128~127), Word (16 bit: -32,768~32,767), DWord (32 bit = 2 Word: -2,147,483,648~2,147,483,647).",
