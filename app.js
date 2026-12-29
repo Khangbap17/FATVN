@@ -132,7 +132,6 @@ function renderManuals() {
     list.appendChild(card);
   });
 }
-
 function viewManual(id) {
   const m = manuals.find(item => item.id === id);
   if (!m) return;
@@ -148,9 +147,12 @@ function viewManual(id) {
 
   const textDiv = el('div', '', lang === 'vi' ? m.content_vi : (m.content_ko || m.content_vi));
   textDiv.style.marginBottom = '16px';
+  textDiv.style.lineHeight = '1.7';
   container.appendChild(textDiv);
 
-  const fileUrl = m.file || m.pdf || '';
+  const fileUrl = lang === 'vi' ? (m.file || m.pdf || '') : (m.file_ko || '');
+  const fallbackViPdf = m.file || m.pdf || '';
+
   if (fileUrl) {
     const bar = el('div');
     bar.style.marginBottom = '10px';
@@ -166,10 +168,28 @@ function viewManual(id) {
     frame.style.border = '1px solid #cbd5e1';
     frame.style.borderRadius = '8px';
     container.appendChild(frame);
+  } else if (lang === 'ko' && fallbackViPdf) {
+    const noteBox = el('div');
+    noteBox.style.padding = '12px';
+    noteBox.style.background = '#f8fafc';
+    noteBox.style.border = '1px solid #e2e8f0';
+    noteBox.style.borderRadius = '8px';
+    noteBox.style.display = 'flex';
+    noteBox.style.justifyContent = 'space-between';
+    noteBox.style.alignItems = 'center';
+    noteBox.style.flexWrap = 'wrap';
+    noteBox.style.gap = '8px';
+
+    noteBox.appendChild(el('span', '', '※ 원본 도면 및 화면 캡처 이미지는 베트남어 PDF에서 확인할 수 있습니다:'));
+    const refBtn = el('button', 'btn-outline', '원본 PDF 도면 보기 (베트남어)');
+    refBtn.addEventListener('click', function() { window.open(encodeURI(fallbackViPdf), '_blank'); });
+    noteBox.appendChild(refBtn);
+    container.appendChild(noteBox);
   }
 
   document.getElementById('view-modal').classList.add('open');
 }
+
 
 function openLoginModal() {
   if (isAdmin) return;
