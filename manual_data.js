@@ -64,8 +64,8 @@ const MANUAL_DATA = [
   },
   {
     id: 108,
-    code: "PLC-CONFIG-A",
-    file: "PLC_Config_LineA.pdf#page=1",
+    code: "Phone_Communication",
+    file: "Phone_communication.pdf#page=1",
     title_vi: "Bảng thông số JFatComm & IP PLC - Nhóm BA PRE, CG PRE & Line #1 ~ #4",
     title_ko: "JFatComm 및 PLC IP 설정표 - BA PRE, CG PRE 및 #1 ~ #4 호기",
     content_vi: "THÔNG SỐ CẤU HÌNH CHI TIẾT (Host PLC IP: 100.100.100.2 | Network No: 2 | PLC Station: 1):\n1. BA PRE (PC IP: 100.100.100.221 | Station No: 3): Input ZR3100 (100), Output ZR4100 (100), ChamberLoadingAverage Input ZR4400 (100).\n2. CG PRE (PC IP: 100.100.100.220 | Station No: 2): Input ZR3000 (100), Output ZR4000 (100), PRE OFFSET Input ZR4300 (100).\n3. #1-1 (PC IP: 100.100.100.222 | Station No: 2): Input ZR3000 (100), Output ZR4000 (100), APD Output ZR3500 (100), LoadCell Input ZR4400 (30).\n4. #1-2 (PC IP: 100.100.100.223 | Station No: 3): Input ZR3100 (100), Output ZR4100 (100), APD Output ZR3600 (100), LoadCell Input ZR4450 (30).\n5. #2-1 (PC IP: 100.100.100.224 | Station No: 4): Input ZR3200 (100), Output ZR4200 (100), APD Output ZR3700 (100), LoadCell Input ZR4500 (30).\n6. #2-2 (PC IP: 100.100.100.225 | Station No: 5): Input ZR3300 (100), Output ZR4300 (100), APD Output ZR3800 (100), LoadCell Input ZR4550 (30).\n7. #3-1 (PC IP: 100.100.100.226 | Station No: 2): Input ZR3000 (100), Output ZR4000 (100), APD Output ZR3500 (100), LoadCell Input ZR4400 (30).\n8. #3-2 (PC IP: 100.100.100.227 | Station No: 3): Input ZR3100 (100), Output ZR4100 (100), APD Output ZR3600 (100), LoadCell Input ZR4450 (30).\n9. #4-1 (PC IP: 100.100.100.228 | Station No: 4): Input ZR3200 (100), Output ZR4200 (100), APD Output ZR3700 (100), LoadCell Input ZR4500 (30).\n10. #4-2 (PC IP: 100.100.100.229 | Station No: 5): Input ZR3300 (100), Output ZR4300 (100), APD Output ZR3800 (100), LoadCell Input ZR4550 (30).",
@@ -74,8 +74,8 @@ content_ko: "상세 통신 설정 정보 (Host PLC IP: 100.100.100.2 | Network N
 },
 {
 id: 109,
-code: "PLC-CONFIG-B",
-file: "PLC_Config_LineB.pdf#page=1",
+code: "Watch_Communication",
+file: "Watch_communication.pdf#page=1",
 title_vi: "Bảng thông số IP & Sequence Editor - 15 Trạm (LTO Pre, T1, GF, SUS, LTG, CG, Chamber 1~4, CTQ, ULD)",
 title_ko: "IP 및 Sequence Editor 설정표 - 15개 스테이션 (LTO Pre, T1, GF, SUS, LTG, CG, Chamber 1~4, CTQ, ULD)",
 content_vi: "THÔNG SỐ 15 TRẠM (Host PLC IP: 100.100.100.2 | Network No: 1 | PLC Station: 2 | Subnet: 255.255.255.0):\n1. LTO Pre: IP 100.100.100.21 | Station 21 | In: ZR3000 (200), Out: ZR4000 (200).\n2. T1-1: IP 100.100.100.21 | Station 21 | In: ZR3000 (200), Out: ZR4000 (200).\n3. T1-2: IP 100.100.100.22 | Station 22 | In: ZR3200 (200), Out: ZR4200 (200).\n4. GF: IP 100.100.100.21 | Station 21 | In: ZR3000 (100), Out: ZR4000 (100).\n5. SUS: IP 100.100.100.22 | Station 22 | In: ZR3100 (200), Out: ZR4100 (200).\n6. LTG Pre: IP 100.100.100.21 | Station 21 | In: ZR3000 (200), Out: ZR4000 (200).\n7. CG Pre: IP 100.100.100.21 | Station 21 | In: ZR3000 (100), Out: ZR4000 (100).\n8. Chamber Pre: IP 100.100.100.21 & 100.100.101.15 | Station 21 | In: ZR3000 (200), Out: ZR4000 (200).\n9. Chamber 1: IP 100.100.100.21 & 100.100.101.11 | Station 21 | In: ZR3000 (200), Out: ZR4000 (200).\n10. Chamber 2: IP 100.100.100.22 & 100.100.101.12 | Station 22 | In: ZR3200 (200), Out: ZR4200 (200).\n11. Chamber 3: IP 100.100.100.23 & 100.100.101.13 | Station 23 | In: ZR3000 (200), Out: ZR4000 (200), APD: ZR3500 (200).\n12. Chamber 4: IP 100.100.100.24 & 100.100.101.14 | Station 24 | In: ZR3200 (200), Out: ZR4200 (200), APD: ZR3700 (200).\n13. CTQ: IP 100.100.100.21 & 100.100.101.19 | Station 21 | In: ZR3300 (100), Out: ZR4300 (100).\n14. CTQ Pre: IP 100.100.100.22 | Station 22 | In: ZR3000 (100), Out: ZR4000 (100).\n15. ULD: IP 100.100.100.23 | Station 23 | In: ZR3100 (200), Out: ZR4100 (200).",
