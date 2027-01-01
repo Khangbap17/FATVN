@@ -135,6 +135,23 @@ function renderManuals() {
 function viewManual(id) {
   const m = manuals.find(item => item.id === id);
   if (!m) return;
+
+  const isVisionPro = m.code && m.code.toUpperCase().startsWith('VISIONPRO');
+  const isUnlocked = isAdmin || sessionStorage.getItem('vp_unlocked') === 'true';
+
+  if (isVisionPro && !isUnlocked) {
+    const msg = lang === 'vi'
+      ? 'Tài liệu lập trình VisionPro yêu cầu mật khẩu. Vui lòng nhập mật khẩu:'
+      : 'VisionPro 프로그래밍 매뉴얼은 비밀번호가 필요합니다. 비밀번호를 입력하세요:';
+    const inputPass = prompt(msg);
+    if (inputPass !== '1234') {
+      if (inputPass !== null) {
+        alert(lang === 'vi' ? 'Sai mật khẩu!' : '비밀번호가 일치하지 않습니다!');
+      }
+      return;
+    }
+    sessionStorage.setItem('vp_unlocked', 'true');
+  }
   const t = I18N[lang];
   const modalBox = document.querySelector('#view-modal .modal');
   modalBox.style.maxWidth = '950px';
