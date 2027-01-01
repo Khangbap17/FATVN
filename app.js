@@ -144,7 +144,7 @@ function viewManual(id) {
       ? 'Tài liệu lập trình VisionPro yêu cầu mật khẩu. Vui lòng nhập mật khẩu:'
       : 'VisionPro 프로그래밍 매뉴얼은 비밀번호가 필요합니다. 비밀번호를 입력하세요:';
     const inputPass = prompt(msg);
-    if (inputPass !== '1234') {
+    if (inputPass !== '1511') {
       if (inputPass !== null) {
         alert(lang === 'vi' ? 'Sai mật khẩu!' : '비밀번호가 일치하지 않습니다!');
       }
